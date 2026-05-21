@@ -469,7 +469,6 @@
       { from: "mystery-lake", to: "forlorn-muskeg", label: "Rail", detail: "Rail tunnel", type: "transition" },
       { from: "mystery-lake", to: "ravine", label: "Rail", detail: "Rail line", type: "transition" },
       { from: "ravine", to: "coastal-highway", label: "Rail", detail: "Rail line", type: "transition" },
-      { from: "ravine", to: "bleak-inlet", label: "Ravine", detail: "Ravine basin", type: "transition" },
       { from: "forlorn-muskeg", to: "bleak-inlet", label: "Cave", detail: "Cave system", type: "transition" },
       { from: "forlorn-muskeg", to: "broken-railroad", label: "Rail", detail: "Rail line", type: "transition" },
       { from: "broken-railroad", to: "far-range-branch", label: "Rail", detail: "Rail line", type: "transition" },
@@ -634,6 +633,34 @@
       mapSelect.value = state.selectedId;
     }
 
+    function edgePointOnCard(map, targetMap) {
+      const cx = map.x + map.width / 2;
+      const cy = map.y + cardHeight(map) / 2;
+      const tcx = targetMap.x + targetMap.width / 2;
+      const tcy = targetMap.y + cardHeight(targetMap) / 2;
+      const dx = tcx - cx;
+      const dy = tcy - cy;
+      const hw = map.width / 2;
+      const hh = cardHeight(map) / 2;
+      if (dx === 0 && dy === 0) return { x: cx, y: cy };
+      const slope = dy / dx;
+      const absSlope = Math.abs(slope);
+      const aspectRatio = hh / hw;
+      let ex, ey;
+      if (absSlope > aspectRatio) {
+        ey = dy > 0 ? map.y + cardHeight(map) : map.y;
+        ex = cx + (ey - cy) / slope;
+        if (ex < map.x) { ex = map.x; ey = cy + (ex - cx) * slope; }
+        else if (ex > map.x + map.width) { ex = map.x + map.width; ey = cy + (ex - cx) * slope; }
+      } else {
+        ex = dx > 0 ? map.x + map.width : map.x;
+        ey = cy + (ex - cx) * slope;
+        if (ey < map.y) { ey = map.y; ex = cx + (ey - cy) / slope; }
+        else if (ey > map.y + cardHeight(map)) { ey = map.y + cardHeight(map); ex = cx + (ey - cy) / slope; }
+      }
+      return { x: ex, y: ey };
+    }
+
     function edgePath(a, b) {
       const dx = b.x - a.x;
       const dy = b.y - a.y;
@@ -652,8 +679,8 @@
         const to = byId.get(edge.to);
         if (!from || !to || !isVisible(from) || !isVisible(to)) return;
 
-        const start = centerOf(from);
-        const end = centerOf(to);
+        const start = edgePointOnCard(from, to);
+        const end = edgePointOnCard(to, from);
         const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
         path.setAttribute("d", edgePath(start, end));
         path.setAttribute("class", `connection-path ${edge.type || ""}`);
