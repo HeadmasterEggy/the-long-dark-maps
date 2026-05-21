@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Long Dark Atlas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f2ea;
+      --panel: #ffffff;
+      --ink: #1d2420;
+      --muted: #66726b;
+      --line: #cbd5ce;
+      --track: #315443;
+      --track-soft: rgba(49, 84, 67, 0.18);
+      --accent: #b85632;
+      --rail: #766454;
+      --danger: #8f2f25;
+      --shadow: 0 14px 38px rgba(31, 36, 32, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .toolbar {
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 18px rgba(31, 36, 32, 0.08);
+    }
+
+    .brand {
+      min-width: 170px;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px;
+      border-left: 1px solid var(--line);
+    }
+
+    .toolbar-group:first-of-type {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    button,
+    select,
+    .link-button {
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    button,
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 0 10px;
+      cursor: pointer;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    button:hover,
+    .link-button:hover {
+      border-color: var(--track);
+      background: #f6faf7;
+    }
+
+    button.active {
+      border-color: var(--track);
+      background: var(--track);
+      color: #fff;
+    }
+
+    select {
+      width: min(280px, 30vw);
+      padding: 0 32px 0 10px;
+    }
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--panel);
+      font-size: 13px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .switch input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--track);
+    }
+
+    .status {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    #viewport {
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      background:
+        linear-gradient(rgba(49, 84, 67, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(49, 84, 67, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 45% 30%, rgba(184, 86, 50, 0.12), transparent 34%),
+        var(--paper);
+      background-size: 120px 120px, 120px 120px, auto, auto;
+      touch-action: none;
+    }
+
+    #viewport.dragging {
+      cursor: grabbing;
+    }
+
+    #world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8200px;
+      height: 5800px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #links {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8200px;
+      height: 5800px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .connection-path {
+      fill: none;
+      stroke: var(--track);
+      stroke-width: 7;
+      stroke-linecap: round;
+      opacity: 0.74;
+    }
+
+    .connection-path.transition {
+      stroke: var(--rail);
+      stroke-dasharray: 18 12;
+    }
+
+    .connection-path.alt {
+      stroke: var(--muted);
+      stroke-width: 4;
+      stroke-dasharray: 8 10;
+      opacity: 0.58;
+    }
+
+    .connection-label rect {
+      fill: rgba(255, 255, 255, 0.88);
+      stroke: rgba(203, 213, 206, 0.92);
+      stroke-width: 1.5px;
+      rx: 8px;
+      ry: 8px;
+    }
+
+    .connection-label text {
+      fill: #22312a;
+      font-size: 18px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .map-card {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgba(49, 84, 67, 0.28);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transform-origin: center center;
+      transition: box-shadow 140ms ease, opacity 140ms ease, transform 140ms ease, border-color 140ms ease;
+    }
+
+    .map-card.hidden {
+      display: none;
+    }
+
+    .map-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 18px 44px rgba(31, 36, 32, 0.26);
+    }
+
+    .map-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 5px rgba(184, 86, 50, 0.3), var(--shadow);
+    }
+
+    .map-card.editable {
+      cursor: move;
+    }
+
+    .map-card.dragging-card {
+      z-index: 10;
+      transform: scale(1.018);
+      box-shadow: 0 22px 60px rgba(31, 36, 32, 0.26);
+    }
+
+    .map-card.alternate {
+      opacity: 0.88;
+    }
+
+    .map-card.transition {
+      border-style: dashed;
+    }
+
+    .map-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcf8;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .map-title span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      min-width: 24px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--track-soft);
+      color: var(--track);
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .map-card.alternate .badge {
+      background: rgba(118, 100, 84, 0.18);
+      color: var(--rail);
+    }
+
+    .map-card.transition .badge {
+      background: rgba(184, 86, 50, 0.16);
+      color: var(--accent);
+    }
+
+    .map-card.selected .map-title {
+      background: var(--accent);
+      border-bottom-color: var(--accent);
+      color: #fff;
+    }
+
+    .map-card.selected .badge {
+      background: rgba(255, 255, 255, 0.26);
+      color: #fff;
+    }
+
+    .map-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #101411;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .legend {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 15;
+      display: grid;
+      gap: 8px;
+      width: 260px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 22px rgba(31, 36, 32, 0.12);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend-title {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .legend-line {
+      height: 0;
+      border-top: 4px solid var(--track);
+      border-radius: 999px;
+    }
+
+    .legend-line.transition {
+      border-top-color: var(--rail);
+      border-top-style: dashed;
+    }
+
+    .legend-line.alt {
+      border-top-color: var(--muted);
+      border-top-style: dashed;
+    }
+
+    .scale-readout {
+      min-width: 54px;
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    @media (max-width: 900px) {
+      .toolbar {
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        min-width: 100%;
+      }
+
+      .status {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      select {
+        width: 220px;
+      }
+
+      .legend {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">The Long Dark Atlas</div>
+    <div class="toolbar-group">
+      <select id="mapSelect" aria-label="地图"></select>
+      <button id="focusMap" title="定位到选中地图">定位</button>
+      <a class="link-button" href="./index.html" title="浏览全部地图">地图库</a>
+    </div>
+    <div class="toolbar-group">
+      <button id="zoomOut" title="缩小">-</button>
+      <button id="zoomIn" title="放大">+</button>
+      <button id="fitAll" title="适应全图">适应</button>
+      <button id="resetView" title="重置视图">重置</button>
+      <span id="scaleReadout" class="scale-readout">100%</span>
+    </div>
+    <div class="toolbar-group">
+      <label class="switch" title="只显示每个区域的主地图">
+        <input id="primaryOnly" type="checkbox" checked>
+        主图
+      </label>
+      <label class="switch" title="显示区域之间的连接线">
+        <input id="showLinks" type="checkbox" checked>
+        连接
+      </label>
+      <button id="editLayout" title="移动地图位置">编辑布局</button>
+      <button id="saveLayout" title="保存当前布局">保存</button>
+      <button id="restoreLayout" title="恢复默认布局">恢复</button>
+    </div>
+    <div class="status">拓扑版：连接关系优先，不保证比例和方位完全等同游戏世界。</div>
+  </header>
+
+  <main id="viewport" aria-label="地图画布">
+    <div id="world">
+      <svg id="links" aria-hidden="true"></svg>
+    </div>
+    <aside class="legend">
+      <div class="legend-title">线路</div>
+      <div class="legend-row"><span class="legend-line"></span><span>区域直接连接</span></div>
+      <div class="legend-row"><span class="legend-line transition"></span><span>过渡区、洞穴、矿井、铁路</span></div>
+      <div class="legend-row"><span class="legend-line alt"></span><span>同一区域的备选地图</span></div>
+    </aside>
+  </main>
+
+  <script src="maps.js"></script>
+  <script>
+    const layoutKey = "tld-atlas-layout-v2";
+    const viewport = document.getElementById("viewport");
+    const world = document.getElementById("world");
+    const linksSvg = document.getElementById("links");
+    const mapSelect = document.getElementById("mapSelect");
+    const scaleReadout = document.getElementById("scaleReadout");
+    const primaryOnly = document.getElementById("primaryOnly");
+    const showLinks = document.getElementById("showLinks");
+    const editLayout = document.getElementById("editLayout");
+    const statusEl = document.querySelector(".status");
+    const defaultStatus = statusEl.textContent;
+
+    const maps = window.TLD_MAPS;
+
+    const edges = [
+      { from: "ash-canyon", to: "timberwolf-mountain", label: "Cave", detail: "Transition cave", type: "transition" },
+      { from: "timberwolf-mountain", to: "pleasant-valley", label: "Rope", detail: "Rope climb", type: "transition" },
+      { from: "pleasant-valley", to: "winding-river", label: "Cave", detail: "Cave", type: "transition" },
+      { from: "winding-river", to: "mystery-lake", label: "Dam", detail: "Carter Dam", type: "transition" },
+      { from: "pleasant-valley", to: "coastal-highway", label: "Mine", detail: "Cinder Hills Coal Mine", type: "transition" },
+      { from: "pleasant-valley", to: "keepers-pass", label: "Road", detail: "Road", type: "transition" },
+      { from: "keepers-pass", to: "blackrock", label: "Pass", detail: "Keeper's Pass", type: "transition" },
+      { from: "mystery-lake", to: "mountain-town", label: "Cave", detail: "Cave", type: "transition" },
+      { from: "mountain-town", to: "hushed-river-valley", label: "Cave", detail: "Cave", type: "transition" },
+      { from: "mountain-town", to: "forlorn-muskeg", label: "Basin", detail: "Milton Basin", type: "transition" },
+      { from: "mystery-lake", to: "forlorn-muskeg", label: "Rail", detail: "Rail tunnel", type: "transition" },
+      { from: "mystery-lake", to: "ravine", label: "Rail", detail: "Rail line", type: "transition" },
+      { from: "ravine", to: "coastal-highway", label: "Rail", detail: "Rail line", type: "transition" },
+      { from: "ravine", to: "bleak-inlet", label: "Ravine", detail: "Ravine basin", type: "transition" },
+      { from: "forlorn-muskeg", to: "bleak-inlet", label: "Cave", detail: "Cave system", type: "transition" },
+      { from: "forlorn-muskeg", to: "broken-railroad", label: "Rail", detail: "Rail line", type: "transition" },
+      { from: "broken-railroad", to: "far-range-branch", label: "Rail", detail: "Rail line", type: "transition" },
+      { from: "far-range-branch", to: "transfer-pass", label: "Rail", detail: "Rail line", type: "transition" },
+      { from: "coastal-highway", to: "crumbling-highway", label: "Road", detail: "Old Island Connector", type: "transition" },
+      { from: "crumbling-highway", to: "desolation-point", label: "Mine", detail: "Mine No. 3", type: "transition" },
+      { from: "transfer-pass", to: "forsaken-airfield-map", label: "Road", detail: "Mountain road", type: "transition" },
+      { from: "transfer-pass", to: "zone-of-contamination", label: "Rail", detail: "Rail / road", type: "transition" },
+      { from: "transfer-pass", to: "sundered-pass-map", label: "North", detail: "North road", type: "transition" },
+      { from: "far-cave", to: "forsaken-airfield-map", label: "Cave", detail: "Cave", type: "transition" },
+      { from: "far-cave", to: "zone-of-contamination", label: "Cave", detail: "Cave", type: "transition" },
+      { from: "far-cave", to: "sundered-pass-map", label: "Cave", detail: "Cave", type: "transition" },
+      { from: "forsaken-airfield-map", to: "forsaken-airfield-ingame", label: "Alt", detail: "same region", type: "alt" },
+      { from: "forsaken-airfield-map", to: "forsaken-airfield-annotated", label: "Alt", detail: "same region", type: "alt" },
+      { from: "mountain-town", to: "updated-mountain-town", label: "Alt", detail: "same region", type: "alt" },
+      { from: "sundered-pass-map", to: "sundered-pass", label: "Alt", detail: "same region", type: "alt" }
+    ];
+
+    const state = {
+      scale: 0.24,
+      tx: 80,
+      ty: 40,
+      edit: false,
+      selectedId: null
+    };
+
+    const byId = new Map(maps.map((map) => [map.id, map]));
+
+    function cardHeight(map) {
+      return 36 + (map.width * map.sourceH / map.sourceW);
+    }
+
+    function centerOf(map) {
+      return {
+        x: map.x + map.width / 2,
+        y: map.y + cardHeight(map) / 2
+      };
+    }
+
+    function visibleMaps() {
+      return maps.filter((map) => !primaryOnly.checked || map.primary);
+    }
+
+    function isVisible(map) {
+      return !primaryOnly.checked || map.primary;
+    }
+
+    function setTransform() {
+      world.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+      scaleReadout.textContent = `${Math.round(state.scale * 100)}%`;
+    }
+
+    function clampScale(value) {
+      return Math.min(4, Math.max(0.08, value));
+    }
+
+    function zoomAt(clientX, clientY, nextScale) {
+      const rect = viewport.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const worldX = (x - state.tx) / state.scale;
+      const worldY = (y - state.ty) / state.scale;
+      state.scale = clampScale(nextScale);
+      state.tx = x - worldX * state.scale;
+      state.ty = y - worldY * state.scale;
+      setTransform();
+    }
+
+    function boundsFor(list) {
+      return list.reduce((box, map) => {
+        const right = map.x + map.width;
+        const bottom = map.y + cardHeight(map);
+        return {
+          minX: Math.min(box.minX, map.x),
+          minY: Math.min(box.minY, map.y),
+          maxX: Math.max(box.maxX, right),
+          maxY: Math.max(box.maxY, bottom)
+        };
+      }, { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
+    }
+
+    function fitMaps(list = visibleMaps()) {
+      const box = boundsFor(list);
+      const rect = viewport.getBoundingClientRect();
+      const padding = 120;
+      const nextScale = clampScale(Math.min(
+        (rect.width - 60) / (box.maxX - box.minX + padding * 2),
+        (rect.height - 60) / (box.maxY - box.minY + padding * 2)
+      ));
+      state.scale = nextScale;
+      state.tx = (rect.width - (box.maxX + box.minX) * nextScale) / 2;
+      state.ty = (rect.height - (box.maxY + box.minY) * nextScale) / 2;
+      setTransform();
+    }
+
+    function setSelected(id) {
+      const map = byId.get(id);
+      state.selectedId = map ? id : null;
+      mapSelect.value = id;
+      document.querySelectorAll(".map-card").forEach((card) => card.classList.toggle("selected", card.dataset.id === id));
+      statusEl.textContent = map ? `已选中「${map.title}」 — 再次点击该地图打开全屏` : defaultStatus;
+    }
+
+    function clearSelection() {
+      state.selectedId = null;
+      document.querySelectorAll(".map-card.selected").forEach((card) => card.classList.remove("selected"));
+      statusEl.textContent = defaultStatus;
+    }
+
+    function focusMap(id) {
+      const map = byId.get(id);
+      if (!map) return;
+      if (!isVisible(map)) {
+        primaryOnly.checked = false;
+        renderVisibility();
+      }
+      const rect = viewport.getBoundingClientRect();
+      const center = centerOf(map);
+      state.scale = clampScale(Math.max(0.55, Math.min(1.1, 480 / map.width)));
+      state.tx = rect.width / 2 - center.x * state.scale;
+      state.ty = rect.height / 2 - center.y * state.scale;
+      setSelected(id);
+      setTransform();
+    }
+
+    function renderCards() {
+      maps.forEach((map) => {
+        const card = document.createElement("article");
+        card.className = `map-card ${map.kind}`;
+        card.dataset.id = map.id;
+        card.style.left = `${map.x}px`;
+        card.style.top = `${map.y}px`;
+        card.style.width = `${map.width}px`;
+        card.style.zIndex = String(map.kind === "alternate" ? 2 : 3);
+
+        const title = document.createElement("div");
+        title.className = "map-title";
+        title.innerHTML = `<span>${map.title}</span><span class="badge">${map.index}</span>`;
+
+        const image = document.createElement("img");
+        image.src = map.file;
+        image.alt = map.title;
+        image.draggable = false;
+
+        card.append(title, image);
+        world.append(card);
+
+        card.addEventListener("pointerdown", (event) => {
+          if (!state.edit) return;
+          startCardDrag(event, card, map);
+        });
+      });
+    }
+
+    function renderSelect() {
+      maps.forEach((map) => {
+        const option = document.createElement("option");
+        option.value = map.id;
+        option.textContent = `${String(map.index).padStart(2, "0")} ${map.title}`;
+        mapSelect.append(option);
+      });
+      mapSelect.value = state.selectedId;
+    }
+
+    function edgePath(a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const bend = Math.min(190, Math.max(60, Math.hypot(dx, dy) * 0.18));
+      const c1 = { x: a.x + dx * 0.35, y: a.y + dy * 0.35 - Math.sign(dx || 1) * bend };
+      const c2 = { x: a.x + dx * 0.65, y: a.y + dy * 0.65 + Math.sign(dx || 1) * bend };
+      return `M ${a.x} ${a.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${b.x} ${b.y}`;
+    }
+
+    function renderConnections() {
+      linksSvg.replaceChildren();
+      if (!showLinks.checked) return;
+
+      edges.forEach((edge, index) => {
+        const from = byId.get(edge.from);
+        const to = byId.get(edge.to);
+        if (!from || !to || !isVisible(from) || !isVisible(to)) return;
+
+        const start = centerOf(from);
+        const end = centerOf(to);
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", edgePath(start, end));
+        path.setAttribute("class", `connection-path ${edge.type || ""}`);
+        linksSvg.append(path);
+
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        const len = Math.max(1, Math.hypot(dx, dy));
+        const labelOffset = edge.type === "alt" ? 20 : 34;
+        const labelSign = index % 2 === 0 ? 1 : -1;
+        const midX = (start.x + end.x) / 2 + (-dy / len) * labelOffset * labelSign;
+        const midY = (start.y + end.y) / 2 + (dx / len) * labelOffset * labelSign;
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        label.setAttribute("class", "connection-label");
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = edge.detail || edge.label;
+        label.append(title);
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", midX);
+        text.setAttribute("y", midY);
+        text.setAttribute("dominant-baseline", "middle");
+        text.setAttribute("text-anchor", "middle");
+        text.textContent = edge.label;
+        label.append(text);
+        linksSvg.append(label);
+
+        const box = text.getBBox();
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", box.x - 8);
+        rect.setAttribute("y", box.y - 5);
+        rect.setAttribute("width", box.width + 16);
+        rect.setAttribute("height", box.height + 10);
+        label.insertBefore(rect, text);
+      });
+    }
+
+    function renderVisibility() {
+      document.querySelectorAll(".map-card").forEach((card) => {
+        const map = byId.get(card.dataset.id);
+        card.classList.toggle("hidden", !isVisible(map));
+      });
+      renderConnections();
+    }
+
+    function updateEditMode() {
+      editLayout.classList.toggle("active", state.edit);
+      document.querySelectorAll(".map-card").forEach((card) => card.classList.toggle("editable", state.edit));
+    }
+
+    function startCardDrag(event, card, map) {
+      event.preventDefault();
+      event.stopPropagation();
+      card.setPointerCapture(event.pointerId);
+      card.classList.add("dragging-card");
+      const start = { x: event.clientX, y: event.clientY, mapX: map.x, mapY: map.y };
+
+      const onMove = (moveEvent) => {
+        map.x = start.mapX + (moveEvent.clientX - start.x) / state.scale;
+        map.y = start.mapY + (moveEvent.clientY - start.y) / state.scale;
+        card.style.left = `${map.x}px`;
+        card.style.top = `${map.y}px`;
+        renderConnections();
+      };
+
+      const onUp = () => {
+        card.classList.remove("dragging-card");
+        card.removeEventListener("pointermove", onMove);
+        card.removeEventListener("pointerup", onUp);
+        card.removeEventListener("pointercancel", onUp);
+      };
+
+      card.addEventListener("pointermove", onMove);
+      card.addEventListener("pointerup", onUp);
+      card.addEventListener("pointercancel", onUp);
+    }
+
+    function loadSavedLayout() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(layoutKey) || "{}");
+        maps.forEach((map) => {
+          if (saved[map.id]) {
+            map.x = Number(saved[map.id].x) || map.x;
+            map.y = Number(saved[map.id].y) || map.y;
+          }
+        });
+      } catch {
+        localStorage.removeItem(layoutKey);
+      }
+    }
+
+    function saveLayout() {
+      const saved = Object.fromEntries(maps.map((map) => [map.id, { x: Math.round(map.x), y: Math.round(map.y) }]));
+      localStorage.setItem(layoutKey, JSON.stringify(saved));
+    }
+
+    function restoreLayout() {
+      localStorage.removeItem(layoutKey);
+      location.reload();
+    }
+
+    let pan = null;
+
+    viewport.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || state.edit || event.target.closest(".toolbar")) return;
+      pan = {
+        x: event.clientX,
+        y: event.clientY,
+        tx: state.tx,
+        ty: state.ty,
+        card: event.target.closest(".map-card"),
+        moved: false
+      };
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add("dragging");
+    });
+
+    viewport.addEventListener("pointermove", (event) => {
+      if (!pan) return;
+      if (Math.abs(event.clientX - pan.x) > 4 || Math.abs(event.clientY - pan.y) > 4) {
+        pan.moved = true;
+      }
+      state.tx = pan.tx + event.clientX - pan.x;
+      state.ty = pan.ty + event.clientY - pan.y;
+      setTransform();
+    });
+
+    viewport.addEventListener("pointerup", () => {
+      if (pan && !pan.moved && !state.edit) {
+        if (pan.card) {
+          if (pan.card.classList.contains("selected")) {
+            window.location.href = `view.html?map=${encodeURIComponent(pan.card.dataset.id)}`;
+            return;
+          }
+          setSelected(pan.card.dataset.id);
+        } else {
+          clearSelection();
+        }
+      }
+      pan = null;
+      viewport.classList.remove("dragging");
+    });
+
+    viewport.addEventListener("pointercancel", () => {
+      pan = null;
+      viewport.classList.remove("dragging");
+    });
+
+    viewport.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const factor = Math.min(1.09, Math.max(1 / 1.09, Math.exp(-event.deltaY * 0.00086)));
+      zoomAt(event.clientX, event.clientY, state.scale * factor);
+    }, { passive: false });
+
+    function zoomAtViewportCenter(nextScale) {
+      const rect = viewport.getBoundingClientRect();
+      zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, nextScale);
+    }
+
+    document.getElementById("zoomIn").addEventListener("click", () => zoomAtViewportCenter(state.scale * 1.09));
+    document.getElementById("zoomOut").addEventListener("click", () => zoomAtViewportCenter(state.scale / 1.09));
+    document.getElementById("fitAll").addEventListener("click", () => fitMaps());
+    document.getElementById("resetView").addEventListener("click", () => {
+      state.scale = 0.24;
+      state.tx = 80;
+      state.ty = 40;
+      setTransform();
+    });
+    document.getElementById("focusMap").addEventListener("click", () => focusMap(mapSelect.value));
+    mapSelect.addEventListener("change", () => focusMap(mapSelect.value));
+    primaryOnly.addEventListener("change", () => {
+      renderVisibility();
+      fitMaps();
+    });
+    showLinks.addEventListener("change", renderConnections);
+    editLayout.addEventListener("click", () => {
+      state.edit = !state.edit;
+      updateEditMode();
+    });
+    document.getElementById("saveLayout").addEventListener("click", saveLayout);
+    document.getElementById("restoreLayout").addEventListener("click", restoreLayout);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") clearSelection();
+    });
+    window.addEventListener("resize", () => fitMaps());
+
+    loadSavedLayout();
+    renderSelect();
+    renderCards();
+    renderVisibility();
+    updateEditMode();
+    setTransform();
+    requestAnimationFrame(() => fitMaps());
+  </script>
+</body>
+</html>

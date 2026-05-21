@@ -1,0 +1,51 @@
+{
+  "pageid": 21181,
+  "title": "Map:Forsaken Airfield Map",
+  "revision": {
+    "revid": 73574,
+    "parentid": 73573,
+    "timestamp": "2026-04-23T17:39:13Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Forsaken Airfield Map.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "taken from HokuOwl check out https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        4715,
+        5251
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "k",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "2",
+        "listId": 2,
+        "name": "Transition",
+        "color": "#00ff03",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"Forsaken Airfield Map.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"taken from HokuOwl check out https:\\/\\/steamcommunity.com\\/sharedfiles\\/filedetails\\/?id=3255435617\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            4715,\n            5251\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"k\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 2,\n            \"name\": \"Transition\",\n            \"color\": \"#00ff03\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

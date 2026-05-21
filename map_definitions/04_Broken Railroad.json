@@ -1,0 +1,60 @@
+{
+  "pageid": 16426,
+  "title": "Map:Broken Railroad",
+  "revision": {
+    "revid": 73736,
+    "parentid": 73733,
+    "timestamp": "2026-05-12T10:48:42Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "BRR loper.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of the region, Broken Railroad.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2506,
+        2424
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "2",
+        "listId": 2,
+        "name": "Ptarmigans",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": "",
+        "icon": "File:Placeholder Ptarmigan icon.png"
+      },
+      {
+        "id": "3",
+        "listId": 3,
+        "name": "EXPLORADO",
+        "color": "#0cfa00",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"BRR loper.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of the region, Broken Railroad.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            2506,\n            2424\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 2,\n            \"name\": \"Ptarmigans\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\",\n            \"icon\": \"File:Placeholder Ptarmigan icon.png\"\n        },\n        {\n            \"id\": \"3\",\n            \"listId\": 3,\n            \"name\": \"EXPLORADO\",\n            \"color\": \"#0cfa00\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

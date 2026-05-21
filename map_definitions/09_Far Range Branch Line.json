@@ -1,0 +1,43 @@
+{
+  "pageid": 21177,
+  "title": "Map:Far Range Branch Line",
+  "revision": {
+    "revid": 70269,
+    "parentid": 0,
+    "timestamp": "2025-02-12T05:22:42Z",
+    "user": "SxgeCraf2781"
+  },
+  "config": {
+    "mapImage": "Far Range Branch Line.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "taken from HokuOwl check out https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3194,
+        1542
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"Far Range Branch Line.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"taken from HokuOwl check out https:\\/\\/steamcommunity.com\\/sharedfiles\\/filedetails\\/?id=3255435617\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3194,\n            1542\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

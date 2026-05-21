@@ -1,0 +1,43 @@
+{
+  "pageid": 16920,
+  "title": "Map:Forsaken Airfield",
+  "revision": {
+    "revid": 66142,
+    "parentid": 63085,
+    "timestamp": "2024-11-27T14:46:56Z",
+    "user": "213.24.135.253"
+  },
+  "config": {
+    "mapImage": "Forsaken Airfield In-game Map.png",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A somewhat detailed map of Forsaken Airfield.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "2",
+        "listId": 2,
+        "name": "вавв",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Forsaken Airfield In-game Map.png\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A somewhat detailed map of Forsaken Airfield.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            2048,\n            2048\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"2\",\n            \"listId\": 2,\n            \"name\": \"\\u0432\\u0430\\u0432\\u0432\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

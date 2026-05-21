@@ -1,0 +1,52 @@
+{
+  "pageid": 16438,
+  "title": "Map:Desolation Point",
+  "revision": {
+    "revid": 72460,
+    "parentid": 72459,
+    "timestamp": "2026-01-02T16:49:39Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Desolation Point.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of Desolation Point.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2490,
+        2493
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "Ptarmigans",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": "",
+        "icon": "File:Placeholder Ptarmigan icon.png"
+      },
+      {
+        "id": "2",
+        "listId": 2,
+        "name": "Moose Spawns",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"Desolation Point.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Desolation Point.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            2490,\n            2493\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"Ptarmigans\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\",\n            \"icon\": \"File:Placeholder Ptarmigan icon.png\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 2,\n            \"name\": \"Moose Spawns\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

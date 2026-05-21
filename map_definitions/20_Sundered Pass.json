@@ -1,0 +1,43 @@
+{
+  "pageid": 19603,
+  "title": "Map:Sundered Pass",
+  "revision": {
+    "revid": 71344,
+    "parentid": 71343,
+    "timestamp": "2025-08-09T07:49:12Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Sundered Pass.png",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        5902,
+        6100
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "2",
+        "listId": 1,
+        "name": "Moose",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Sundered Pass.png\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            5902,\n            6100\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"2\",\n            \"listId\": 1,\n            \"name\": \"Moose\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

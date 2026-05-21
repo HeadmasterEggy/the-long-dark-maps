@@ -1,0 +1,75 @@
+{
+  "pageid": 16432,
+  "title": "Map:Pleasant Valley",
+  "revision": {
+    "revid": 73680,
+    "parentid": 73679,
+    "timestamp": "2026-05-01T16:16:39Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "3255435617 preview PV default.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of the region, Pleasant Valley.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        4936,
+        4864
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "6",
+        "listId": 1,
+        "name": "BASES",
+        "color": "#00fa0a",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "8",
+        "listId": 2,
+        "name": "Found item/marker",
+        "color": "#00faeb",
+        "symbol": "⭐",
+        "symbolColor": "#000"
+      },
+      {
+        "id": "5",
+        "listId": 3,
+        "name": "CHECKED",
+        "color": "#faf700",
+        "symbol": "X",
+        "symbolColor": "#000"
+      },
+      {
+        "id": "7",
+        "listId": 4,
+        "name": "INTEREST",
+        "color": "#fae100",
+        "symbol": "!",
+        "symbolColor": "#000"
+      },
+      {
+        "id": "4",
+        "listId": 5,
+        "name": "Check",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"3255435617 preview PV default.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of the region, Pleasant Valley.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            4936,\n            4864\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"6\",\n            \"listId\": 1,\n            \"name\": \"BASES\",\n            \"color\": \"#00fa0a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"8\",\n            \"listId\": 2,\n            \"name\": \"Found item\\/marker\",\n            \"color\": \"#00faeb\",\n            \"symbol\": \"\\u2b50\",\n            \"symbolColor\": \"#000\"\n        },\n        {\n            \"id\": \"5\",\n            \"listId\": 3,\n            \"name\": \"CHECKED\",\n            \"color\": \"#faf700\",\n            \"symbol\": \"X\",\n            \"symbolColor\": \"#000\"\n        },\n        {\n            \"id\": \"7\",\n            \"listId\": 4,\n            \"name\": \"INTEREST\",\n            \"color\": \"#fae100\",\n            \"symbol\": \"!\",\n            \"symbolColor\": \"#000\"\n        },\n        {\n            \"id\": \"4\",\n            \"listId\": 5,\n            \"name\": \"Check\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

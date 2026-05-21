@@ -1,0 +1,43 @@
+{
+  "pageid": 21354,
+  "title": "Map:Test haritası",
+  "revision": {
+    "revid": 72270,
+    "parentid": 0,
+    "timestamp": "2025-12-06T23:42:38Z",
+    "user": "188.132.138.127"
+  },
+  "config": {
+    "mapImage": "Test haritası-Background",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "test map",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"Test haritas\\u0131-Background\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"test map\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            0,\n            0\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

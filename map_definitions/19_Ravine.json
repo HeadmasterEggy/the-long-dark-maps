@@ -1,0 +1,43 @@
+{
+  "pageid": 16697,
+  "title": "Map:Ravine",
+  "revision": {
+    "revid": 70494,
+    "parentid": 69419,
+    "timestamp": "2025-03-02T13:42:03Z",
+    "user": "TLC the lurker"
+  },
+  "config": {
+    "mapImage": "Ravine loper.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of Ravine.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2275,
+        1436
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Ravine loper.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Ravine.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            2275,\n            1436\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

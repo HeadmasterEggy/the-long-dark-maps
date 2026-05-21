@@ -1,0 +1,61 @@
+{
+  "pageid": 16428,
+  "title": "Map:Forlorn Muskeg",
+  "revision": {
+    "revid": 73735,
+    "parentid": 73732,
+    "timestamp": "2026-05-12T10:47:55Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Forlorn Muskeg.jpg",
+    "pageCategories": [
+      "Maps"
+    ],
+    "defaultSort": "",
+    "description": "A detailed map of the region, Forlorn Muskeg.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3308,
+        3894
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "BASE REGIONALE",
+        "color": "#000afa",
+        "symbol": "M",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "2",
+        "listId": 2,
+        "name": "INTERET",
+        "color": "#faf000",
+        "symbol": "!",
+        "symbolColor": "#000"
+      },
+      {
+        "id": "3",
+        "listId": 3,
+        "name": "EXPLORADO",
+        "color": "#14fa00",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Forlorn Muskeg.jpg\",\n    \"pageCategories\": [\n        \"Maps\"\n    ],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of the region, Forlorn Muskeg.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3308,\n            3894\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"BASE REGIONALE\",\n            \"color\": \"#000afa\",\n            \"symbol\": \"M\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 2,\n            \"name\": \"INTERET\",\n            \"color\": \"#faf000\",\n            \"symbol\": \"!\",\n            \"symbolColor\": \"#000\"\n        },\n        {\n            \"id\": \"3\",\n            \"listId\": 3,\n            \"name\": \"EXPLORADO\",\n            \"color\": \"#14fa00\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

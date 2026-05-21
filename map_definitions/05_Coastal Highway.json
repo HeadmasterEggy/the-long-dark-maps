@@ -1,0 +1,76 @@
+{
+  "pageid": 16437,
+  "title": "Map:Coastal Highway",
+  "revision": {
+    "revid": 73728,
+    "parentid": 73727,
+    "timestamp": "2026-05-10T21:14:07Z",
+    "user": "CredibleCoyote148"
+  },
+  "config": {
+    "mapImage": "3255435617 preview CH default.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of Coastal Highway.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        4028,
+        3128
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "9",
+        "listId": 1,
+        "name": "New spawn location",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "7",
+        "listId": 2,
+        "name": "Ptarmigans",
+        "color": "#0020fa",
+        "symbol": "",
+        "symbolColor": "",
+        "icon": "File:Placeholder Ptarmigan icon.png"
+      },
+      {
+        "id": "8",
+        "listId": 3,
+        "name": "BASE REGIONNALES",
+        "color": "#000afa",
+        "symbol": "M",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "10",
+        "listId": 4,
+        "name": "New Item Spawns",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "11",
+        "listId": 5,
+        "name": "possible rifle spawn",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"3255435617 preview CH default.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Coastal Highway.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            4028,\n            3128\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"9\",\n            \"listId\": 1,\n            \"name\": \"New spawn location\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"7\",\n            \"listId\": 2,\n            \"name\": \"Ptarmigans\",\n            \"color\": \"#0020fa\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\",\n            \"icon\": \"File:Placeholder Ptarmigan icon.png\"\n        },\n        {\n            \"id\": \"8\",\n            \"listId\": 3,\n            \"name\": \"BASE REGIONNALES\",\n            \"color\": \"#000afa\",\n            \"symbol\": \"M\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"10\",\n            \"listId\": 4,\n            \"name\": \"New Item Spawns\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"11\",\n            \"listId\": 5,\n            \"name\": \"possible rifle spawn\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

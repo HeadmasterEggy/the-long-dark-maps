@@ -1,0 +1,43 @@
+{
+  "pageid": 21200,
+  "title": "Map:Keeper's pass",
+  "revision": {
+    "revid": 73521,
+    "parentid": 70471,
+    "timestamp": "2026-04-15T17:02:45Z",
+    "user": "OrdainedSword"
+  },
+  "config": {
+    "mapImage": "3255435617 preview KP default.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1859,
+        2461
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"3255435617 preview KP default.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            1859,\n            2461\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

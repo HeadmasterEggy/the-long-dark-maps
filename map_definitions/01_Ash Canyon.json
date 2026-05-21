@@ -1,0 +1,34 @@
+{
+  "pageid": 16441,
+  "title": "Map:Ash Canyon",
+  "revision": {
+    "revid": 73567,
+    "parentid": 72932,
+    "timestamp": "2026-04-22T11:55:43Z",
+    "user": "Prysmo"
+  },
+  "config": {
+    "mapImage": "AC loper.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of Ash Canyon.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3313,
+        3917
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"AC loper.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Ash Canyon.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3313,\n            3917\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

@@ -1,0 +1,52 @@
+{
+  "pageid": 16435,
+  "title": "Map:Bleak Inlet",
+  "revision": {
+    "revid": 71989,
+    "parentid": 71988,
+    "timestamp": "2025-11-03T08:35:27Z",
+    "user": "66.216.233.166"
+  },
+  "config": {
+    "mapImage": "3255435617 preview BI default.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of Bleak Inlet.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3672,
+        3974
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "map connnection",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "2",
+        "listId": 2,
+        "name": "Ptarmigans",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": "",
+        "icon": "File:Placeholder Ptarmigan icon.png"
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"3255435617 preview BI default.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Bleak Inlet.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3672,\n            3974\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"map connnection\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 2,\n            \"name\": \"Ptarmigans\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\",\n            \"icon\": \"File:Placeholder Ptarmigan icon.png\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

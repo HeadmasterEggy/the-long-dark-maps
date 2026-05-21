@@ -1,0 +1,43 @@
+{
+  "pageid": 16444,
+  "title": "Map:Hushed River Valley",
+  "revision": {
+    "revid": 72295,
+    "parentid": 72294,
+    "timestamp": "2025-12-09T17:18:18Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Hushed River Valley.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of Hushed River Valley.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3025,
+        3326
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"Hushed River Valley.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Hushed River Valley.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3025,\n            3326\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

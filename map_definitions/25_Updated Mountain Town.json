@@ -1,0 +1,204 @@
+{
+  "pageid": 18272,
+  "title": "Map:Updated Mountain Town",
+  "revision": {
+    "revid": 63092,
+    "parentid": 56101,
+    "timestamp": "2024-07-31T11:54:46Z",
+    "user": "FANDOMbot"
+  },
+  "config": {
+    "mapImage": "Mountain Town map.png",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "WIP Updated Map of Mountain Town after DLC reset.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "Houses",
+        "color": "#01a917",
+        "symbol": "🏠",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "4",
+        "listId": 2,
+        "name": "Orca Gas",
+        "color": "#01a917",
+        "symbol": "⛽",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "5",
+        "listId": 3,
+        "name": "Vehicle",
+        "color": "#01a917",
+        "symbol": "🚙",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "2",
+        "listId": 4,
+        "name": "Clothing",
+        "color": "#f15508",
+        "symbol": "🧥",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "3",
+        "listId": 5,
+        "name": "Reishi Mushroom ",
+        "color": "#003d06",
+        "symbol": "🍄",
+        "symbolColor": "#fff"
+      }
+    ],
+    "markers": [
+      {
+        "categoryId": "1",
+        "position": [
+          1133.5,
+          1361.25
+        ],
+        "popup": {
+          "title": "Milton House",
+          "description": "Milton House with food and clothing.",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "1"
+      },
+      {
+        "categoryId": "3",
+        "position": [
+          1040.7727935589496,
+          1279.9516622952992
+        ],
+        "popup": {
+          "title": "Reishi Mushroom",
+          "description": "",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "2"
+      },
+      {
+        "categoryId": "4",
+        "position": [
+          1195,
+          1056.5
+        ],
+        "popup": {
+          "title": "Orca Gas Station",
+          "description": "Orca Gas Station ( Need Crowbar to Enter)",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "3"
+      },
+      {
+        "categoryId": "5",
+        "position": [
+          1207.75,
+          1062.9375
+        ],
+        "popup": {
+          "title": "Vehicle",
+          "description": "",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "4"
+      },
+      {
+        "categoryId": "1",
+        "position": [
+          1143.75,
+          1413.5
+        ],
+        "popup": {
+          "title": "Milton House 2",
+          "description": "Milton House with fireplace and resources, next to grey sedan.",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "5"
+      },
+      {
+        "categoryId": "5",
+        "position": [
+          1136.75,
+          1403.5625
+        ],
+        "popup": {
+          "title": "Grey Sedan",
+          "description": "",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "6"
+      },
+      {
+        "categoryId": "1",
+        "position": [
+          1135.259937195002,
+          1434.5428823322081
+        ],
+        "popup": {
+          "title": "Milton House w/ attic",
+          "description": "House with attic next to blue pickup. Medium Resources. No stove/fire.",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "7"
+      },
+      {
+        "categoryId": "5",
+        "position": [
+          1125,
+          1432.1875
+        ],
+        "popup": {
+          "title": "Blue Pickup",
+          "description": "Minimal to no resources",
+          "link": {
+            "url": "",
+            "label": ""
+          }
+        },
+        "id": "8"
+      }
+    ],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Mountain Town map.png\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"WIP Updated Map of Mountain Town after DLC reset.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            2048,\n            2048\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"Houses\",\n            \"color\": \"#01a917\",\n            \"symbol\": \"\\ud83c\\udfe0\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"4\",\n            \"listId\": 2,\n            \"name\": \"Orca Gas\",\n            \"color\": \"#01a917\",\n            \"symbol\": \"\\u26fd\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"5\",\n            \"listId\": 3,\n            \"name\": \"Vehicle\",\n            \"color\": \"#01a917\",\n            \"symbol\": \"\\ud83d\\ude99\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 4,\n            \"name\": \"Clothing\",\n            \"color\": \"#f15508\",\n            \"symbol\": \"\\ud83e\\udde5\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"3\",\n            \"listId\": 5,\n            \"name\": \"Reishi Mushroom \",\n            \"color\": \"#003d06\",\n            \"symbol\": \"\\ud83c\\udf44\",\n            \"symbolColor\": \"#fff\"\n        }\n    ],\n    \"markers\": [\n        {\n            \"categoryId\": \"1\",\n            \"position\": [\n                1133.5,\n                1361.25\n            ],\n            \"popup\": {\n                \"title\": \"Milton House\",\n                \"description\": \"Milton House with food and clothing.\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"1\"\n        },\n        {\n            \"categoryId\": \"3\",\n            \"position\": [\n                1040.7727935589496,\n                1279.9516622952992\n            ],\n            \"popup\": {\n                \"title\": \"Reishi Mushroom\",\n                \"description\": \"\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"2\"\n        },\n        {\n            \"categoryId\": \"4\",\n            \"position\": [\n                1195,\n                1056.5\n            ],\n            \"popup\": {\n                \"title\": \"Orca Gas Station\",\n                \"description\": \"Orca Gas Station ( Need Crowbar to Enter)\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"3\"\n        },\n        {\n            \"categoryId\": \"5\",\n            \"position\": [\n                1207.75,\n                1062.9375\n            ],\n            \"popup\": {\n                \"title\": \"Vehicle\",\n                \"description\": \"\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"4\"\n        },\n        {\n            \"categoryId\": \"1\",\n            \"position\": [\n                1143.75,\n                1413.5\n            ],\n            \"popup\": {\n                \"title\": \"Milton House 2\",\n                \"description\": \"Milton House with fireplace and resources, next to grey sedan.\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"5\"\n        },\n        {\n            \"categoryId\": \"5\",\n            \"position\": [\n                1136.75,\n                1403.5625\n            ],\n            \"popup\": {\n                \"title\": \"Grey Sedan\",\n                \"description\": \"\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"6\"\n        },\n        {\n            \"categoryId\": \"1\",\n            \"position\": [\n                1135.259937195002,\n                1434.5428823322081\n            ],\n            \"popup\": {\n                \"title\": \"Milton House w\\/ attic\",\n                \"description\": \"House with attic next to blue pickup. Medium Resources. No stove\\/fire.\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"7\"\n        },\n        {\n            \"categoryId\": \"5\",\n            \"position\": [\n                1125,\n                1432.1875\n            ],\n            \"popup\": {\n                \"title\": \"Blue Pickup\",\n                \"description\": \"Minimal to no resources\",\n                \"link\": {\n                    \"url\": \"\",\n                    \"label\": \"\"\n                }\n            },\n            \"id\": \"8\"\n        }\n    ],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

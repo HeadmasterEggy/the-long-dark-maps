@@ -1,0 +1,43 @@
+{
+  "pageid": 21175,
+  "title": "Map:Zone of Contamination",
+  "revision": {
+    "revid": 72334,
+    "parentid": 72327,
+    "timestamp": "2025-12-13T07:58:13Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Zone of Contamination map.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "done by HokuOwl https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3203,
+        3803
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"Zone of Contamination map.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"done by HokuOwl https:\\/\\/steamcommunity.com\\/sharedfiles\\/filedetails\\/?id=3255435617\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3203,\n            3803\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

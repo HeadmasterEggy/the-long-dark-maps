@@ -1,0 +1,45 @@
+{
+  "pageid": 16698,
+  "title": "Map:Crumbling Highway",
+  "revision": {
+    "revid": 73013,
+    "parentid": 70791,
+    "timestamp": "2026-03-31T20:05:51Z",
+    "user": "AveragePompano"
+  },
+  "config": {
+    "mapImage": "CRH all.jpg",
+    "pageCategories": [
+      "Maps"
+    ],
+    "defaultSort": "",
+    "description": "A detailed map of Crumbling Highway.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        2097,
+        1867
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"CRH all.jpg\",\n    \"pageCategories\": [\n        \"Maps\"\n    ],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Crumbling Highway.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            2097,\n            1867\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}

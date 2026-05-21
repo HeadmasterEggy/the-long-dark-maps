@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Long Dark 地图库</title>
+  <style>
+    :root {
+      --paper: #f4f2ea;
+      --panel: #ffffff;
+      --ink: #1d2420;
+      --muted: #66726b;
+      --line: #cbd5ce;
+      --track: #315443;
+      --accent: #b85632;
+      --rail: #766454;
+      --shadow: 0 14px 38px rgba(31, 36, 32, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 30px 24px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; }
+
+    h1 { margin: 0 0 4px; font-size: 23px; }
+
+    .lede { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .search {
+      flex: 1 1 240px;
+      height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .search:focus {
+      outline: 2px solid var(--track);
+      outline-offset: -1px;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--track);
+      border-radius: 9px;
+      background: var(--track);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .link-button:hover { background: #284536; }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 14px rgba(31, 36, 32, 0.06);
+      transition: transform 130ms ease, box-shadow 130ms ease, border-color 130ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .card[hidden] { display: none; }
+
+    .thumb {
+      height: 174px;
+      background: #101411;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .meta {
+      padding: 12px 14px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .name {
+      display: flex;
+      gap: 7px;
+      align-items: baseline;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .num {
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .tag.region { background: rgba(49, 84, 67, 0.14); color: var(--track); }
+    .tag.transition { background: rgba(184, 86, 50, 0.15); color: var(--accent); }
+    .tag.alternate { background: rgba(118, 100, 84, 0.16); color: var(--rail); }
+
+    .dim {
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty {
+      padding: 48px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>The Long Dark 地图库</h1>
+      <p class="lede">来自 thelongdark.fandom.com 的全部地区地图。点击任意地图进入全屏缩放查看器,每张地图内含区域攻略。</p>
+      <div class="bar">
+        <input id="search" class="search" type="search" placeholder="搜索地图名称…" aria-label="搜索地图">
+        <span id="count" class="count"></span>
+        <a class="link-button" href="./atlas.html">拓扑地图集 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>没有匹配的地图。</div>
+  </main>
+
+  <script src="maps.js"></script>
+  <script>
+    const maps = window.TLD_MAPS || [];
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const countEl = document.getElementById("count");
+    const emptyEl = document.getElementById("empty");
+    const kindLabel = { region: "区域", transition: "过渡 / 连接", alternate: "备选地图" };
+
+    const cards = maps.map((map) => {
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = `view.html?map=${encodeURIComponent(map.id)}`;
+      card.dataset.name = map.title.toLowerCase();
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      const img = document.createElement("img");
+      img.src = map.file;
+      img.alt = map.title;
+      img.loading = "lazy";
+      thumb.append(img);
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const name = document.createElement("div");
+      name.className = "name";
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = String(map.index).padStart(2, "0");
+      name.append(num, document.createTextNode(map.title));
+      const sub = document.createElement("div");
+      sub.className = "sub";
+      const tag = document.createElement("span");
+      tag.className = `tag ${map.kind}`;
+      tag.textContent = kindLabel[map.kind] || map.kind;
+      const dim = document.createElement("span");
+      dim.className = "dim";
+      dim.textContent = `${map.sourceW} × ${map.sourceH}`;
+      sub.append(tag, dim);
+      meta.append(name, sub);
+
+      card.append(thumb, meta);
+      grid.append(card);
+      return card;
+    });
+
+    function applyFilter() {
+      const query = search.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card, index) => {
+        const match = !query || card.dataset.name.includes(query) || maps[index].kind.includes(query);
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      countEl.textContent = `${shown} / ${maps.length} 张地图`;
+      emptyEl.hidden = shown > 0;
+    }
+
+    search.addEventListener("input", applyFilter);
+    applyFilter();
+  </script>
+</body>
+</html>

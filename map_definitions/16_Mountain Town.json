@@ -1,0 +1,75 @@
+{
+  "pageid": 16430,
+  "title": "Map:Mountain Town",
+  "revision": {
+    "revid": 73566,
+    "parentid": 73555,
+    "timestamp": "2026-04-22T06:25:56Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Mountain Town.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of the region, Mountain Town.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3171,
+        4235
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "2",
+        "listId": 1,
+        "name": "BASES",
+        "color": "#0020fa",
+        "symbol": "M",
+        "symbolColor": "#fff"
+      },
+      {
+        "id": "3",
+        "listId": 2,
+        "name": "Looted",
+        "color": "#de3271",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "6",
+        "listId": 3,
+        "name": "Unlootable",
+        "color": "#847b7b",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "7",
+        "listId": 4,
+        "name": "materials left behind",
+        "color": "#fa0000",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "8",
+        "listId": 5,
+        "name": "replenishables?",
+        "color": "#5de367",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Mountain Town.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of the region, Mountain Town.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3171,\n            4235\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"2\",\n            \"listId\": 1,\n            \"name\": \"BASES\",\n            \"color\": \"#0020fa\",\n            \"symbol\": \"M\",\n            \"symbolColor\": \"#fff\"\n        },\n        {\n            \"id\": \"3\",\n            \"listId\": 2,\n            \"name\": \"Looted\",\n            \"color\": \"#de3271\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"6\",\n            \"listId\": 3,\n            \"name\": \"Unlootable\",\n            \"color\": \"#847b7b\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"7\",\n            \"listId\": 4,\n            \"name\": \"materials left behind\",\n            \"color\": \"#fa0000\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"8\",\n            \"listId\": 5,\n            \"name\": \"replenishables?\",\n            \"color\": \"#5de367\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

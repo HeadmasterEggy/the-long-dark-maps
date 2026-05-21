@@ -1,0 +1,69 @@
+{
+  "pageid": 16439,
+  "title": "Map:Timberwolf Mountain",
+  "revision": {
+    "revid": 71914,
+    "parentid": 71913,
+    "timestamp": "2025-10-20T07:29:42Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "3255435617 preview TWM default.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "A detailed map of Timberwolf Mountain.",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        3067,
+        3648
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": false,
+    "categories": [
+      {
+        "id": "3",
+        "listId": 1,
+        "name": "Prepper Caches",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": "",
+        "icon": "File:Preppers Cache.png"
+      },
+      {
+        "id": "1",
+        "listId": 2,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "2",
+        "listId": 3,
+        "name": "Ptarmigans",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": "",
+        "icon": "File:Placeholder Ptarmigan icon.png"
+      },
+      {
+        "id": "4",
+        "listId": 4,
+        "name": "s",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"3255435617 preview TWM default.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"A detailed map of Timberwolf Mountain.\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            3067,\n            3648\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": false,\n    \"categories\": [\n        {\n            \"id\": \"3\",\n            \"listId\": 1,\n            \"name\": \"Prepper Caches\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\",\n            \"icon\": \"File:Preppers Cache.png\"\n        },\n        {\n            \"id\": \"1\",\n            \"listId\": 2,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 3,\n            \"name\": \"Ptarmigans\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\",\n            \"icon\": \"File:Placeholder Ptarmigan icon.png\"\n        },\n        {\n            \"id\": \"4\",\n            \"listId\": 4,\n            \"name\": \"s\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

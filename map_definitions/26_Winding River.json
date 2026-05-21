@@ -1,0 +1,43 @@
+{
+  "pageid": 18450,
+  "title": "Map:Winding River",
+  "revision": {
+    "revid": 71039,
+    "parentid": 71037,
+    "timestamp": "2025-06-10T17:10:55Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Winding River map by whiteberry-toarda.png",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1188,
+        913
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Winding River map by whiteberry-toarda.png\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            1188,\n            913\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

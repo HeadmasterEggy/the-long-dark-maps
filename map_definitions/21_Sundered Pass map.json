@@ -1,0 +1,43 @@
+{
+  "pageid": 21183,
+  "title": "Map:Sundered Pass map",
+  "revision": {
+    "revid": 72335,
+    "parentid": 72331,
+    "timestamp": "2025-12-13T07:59:11Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Sundered Pass Map.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "taken from HokuOwl check out https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        4254,
+        5006
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": true
+  },
+  "raw_content": "{\n    \"mapImage\": \"Sundered Pass Map.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"taken from HokuOwl check out https:\\/\\/steamcommunity.com\\/sharedfiles\\/filedetails\\/?id=3255435617\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            4254,\n            5006\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": true\n}",
+  "parse_error": null
+}

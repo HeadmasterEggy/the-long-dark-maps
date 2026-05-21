@@ -1,0 +1,59 @@
+{
+  "pageid": 21179,
+  "title": "Map:Transfer Pass",
+  "revision": {
+    "revid": 73570,
+    "parentid": 73569,
+    "timestamp": "2026-04-23T06:31:53Z",
+    "user": "Jannik878"
+  },
+  "config": {
+    "mapImage": "Transfer Pass Map.jpg",
+    "pageCategories": [],
+    "defaultSort": "",
+    "description": "taken from HokuOwl check out https://steamcommunity.com/sharedfiles/filedetails/?id=3255435617",
+    "coordinateOrder": "xy",
+    "mapBounds": [
+      [
+        0,
+        0
+      ],
+      [
+        1987,
+        2146
+      ]
+    ],
+    "origin": "bottom-left",
+    "useMarkerClustering": true,
+    "categories": [
+      {
+        "id": "1",
+        "listId": 1,
+        "name": "General",
+        "color": "#fa005a",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "2",
+        "listId": 2,
+        "name": "Transition",
+        "color": "#00fa11",
+        "symbol": "",
+        "symbolColor": ""
+      },
+      {
+        "id": "3",
+        "listId": 3,
+        "name": "lootlandı",
+        "color": "#ff0000",
+        "symbol": "",
+        "symbolColor": ""
+      }
+    ],
+    "markers": [],
+    "markerProgress": false
+  },
+  "raw_content": "{\n    \"mapImage\": \"Transfer Pass Map.jpg\",\n    \"pageCategories\": [],\n    \"defaultSort\": \"\",\n    \"description\": \"taken from HokuOwl check out https:\\/\\/steamcommunity.com\\/sharedfiles\\/filedetails\\/?id=3255435617\",\n    \"coordinateOrder\": \"xy\",\n    \"mapBounds\": [\n        [\n            0,\n            0\n        ],\n        [\n            1987,\n            2146\n        ]\n    ],\n    \"origin\": \"bottom-left\",\n    \"useMarkerClustering\": true,\n    \"categories\": [\n        {\n            \"id\": \"1\",\n            \"listId\": 1,\n            \"name\": \"General\",\n            \"color\": \"#fa005a\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"2\",\n            \"listId\": 2,\n            \"name\": \"Transition\",\n            \"color\": \"#00fa11\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        },\n        {\n            \"id\": \"3\",\n            \"listId\": 3,\n            \"name\": \"lootland\\u0131\",\n            \"color\": \"#ff0000\",\n            \"symbol\": \"\",\n            \"symbolColor\": \"\"\n        }\n    ],\n    \"markers\": [],\n    \"markerProgress\": false\n}",
+  "parse_error": null
+}
