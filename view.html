@@ -216,6 +216,16 @@
       color: #ccd6cf;
     }
 
+    .guide-raw {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: inherit;
+      font-size: 13.2px;
+      line-height: 1.7;
+      color: #ccd6cf;
+    }
+
     .guide-foot {
       padding: 12px 16px 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -278,7 +288,7 @@
   <script src="maps.js"></script>
   <script src="guides.js"></script>
   <script>
-    const maps = window.TLD_MAPS || [];
+    const maps = (window.TLD_MAPS || []).slice().sort((a, b) => a.index - b.index);
     const stage = document.getElementById("stage");
     const canvas = document.getElementById("canvas");
     const image = document.getElementById("image");
@@ -356,31 +366,45 @@
     }
 
     function renderGuide() {
-      const blocks = (window.TLD_GUIDES || {})[map.id] || (window.TLD_GUIDES || {})[map.group];
-      if (!blocks || !blocks.length) {
+      const guideData = (window.TLD_GUIDES || {})[map.id] || (window.TLD_GUIDES || {})[map.group];
+      const isLegacyBlocks = Array.isArray(guideData);
+      const rawGuide = typeof guideData === "string" ? guideData : guideData && guideData.raw;
+      if (!guideData || (isLegacyBlocks && !guideData.length) || (!isLegacyBlocks && !rawGuide)) {
         guideToggle.disabled = true;
         guideToggle.title = "本区域暂无攻略";
         return;
       }
-      document.getElementById("guideTitle").textContent = `区域攻略 · ${map.title}`;
-      blocks.forEach((block) => {
-        const h = document.createElement("h3");
-        h.textContent = block.h;
-        const p = document.createElement("p");
-        p.textContent = block.p;
-        guideBody.append(h, p);
-      });
+      const guideTitle = !isLegacyBlocks && guideData.title ? guideData.title : map.title;
+      document.getElementById("guideTitle").textContent = `区域攻略 · ${guideTitle}`;
+      if (isLegacyBlocks) {
+        guideData.forEach((block) => {
+          const h = document.createElement("h3");
+          h.textContent = block.h;
+          const p = document.createElement("p");
+          p.textContent = block.p;
+          guideBody.append(h, p);
+        });
+      } else {
+        const raw = document.createElement("pre");
+        raw.className = "guide-raw";
+        raw.textContent = rawGuide;
+        guideBody.append(raw);
+      }
       const source = window.TLD_GUIDE_SOURCE;
       if (source) {
         const foot = document.getElementById("guideFoot");
-        foot.append(document.createTextNode(`攻略要点参考 Steam 攻略《${source.title}》(作者 ${source.authors})整理改写。`));
-        foot.append(document.createElement("br"));
-        const link = document.createElement("a");
-        link.href = source.url;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "查看原攻略 ↗";
-        foot.append(link);
+        foot.textContent = "";
+        const byline = source.authors ? `（${source.authors}）` : "";
+        foot.append(document.createTextNode(`攻略原文来自《${source.title}》${byline}。内容按区域原样摘入。`));
+        if (source.url) {
+          foot.append(document.createElement("br"));
+          const link = document.createElement("a");
+          link.href = source.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "查看来源";
+          foot.append(link);
+        }
       }
       guideToggle.addEventListener("click", () => setGuideOpen(!guideEl.classList.contains("open")));
       document.getElementById("guideClose").addEventListener("click", () => setGuideOpen(false));

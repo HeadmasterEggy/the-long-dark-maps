@@ -209,7 +209,7 @@
 
     .connection-label text {
       fill: #22312a;
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 800;
       pointer-events: none;
     }
@@ -441,7 +441,7 @@
 
   <script src="maps.js"></script>
   <script>
-    const layoutKey = "tld-atlas-layout-v2";
+    const layoutKey = "tld-atlas-layout-v3";
     const viewport = document.getElementById("viewport");
     const world = document.getElementById("world");
     const linksSvg = document.getElementById("links");
@@ -456,91 +456,103 @@
     const maps = window.TLD_MAPS;
 
     const edges = [
-      { from: "ash-canyon", to: "timberwolf-mountain", label: "Cave", detail: "Transition cave", type: "transition" },
-      { from: "timberwolf-mountain", to: "pleasant-valley", label: "Rope", detail: "Rope climb", type: "transition" },
-      { from: "pleasant-valley", to: "winding-river", label: "Cave", detail: "Cave", type: "transition" },
-      { from: "winding-river", to: "mystery-lake", label: "Dam", detail: "Carter Dam", type: "transition" },
-      { from: "pleasant-valley", to: "coastal-highway", label: "Mine", detail: "Cinder Hills Coal Mine", type: "transition" },
-      { from: "pleasant-valley", to: "keepers-pass", label: "Road", detail: "Road", type: "transition" },
-      { from: "keepers-pass", to: "blackrock", label: "Pass", detail: "Keeper's Pass", type: "transition" },
-      { from: "mystery-lake", to: "mountain-town", label: "Cave", detail: "Cave", type: "transition" },
-      { from: "mountain-town", to: "hushed-river-valley", label: "Cave", detail: "Cave", type: "transition" },
-      { from: "mountain-town", to: "forlorn-muskeg", label: "Basin", detail: "Milton Basin", type: "transition" },
-      { from: "mystery-lake", to: "forlorn-muskeg", label: "Rail", detail: "Rail tunnel", type: "transition" },
-      { from: "mystery-lake", to: "ravine", label: "Rail", detail: "Rail line", type: "transition" },
-      { from: "ravine", to: "coastal-highway", label: "Rail", detail: "Rail line", type: "transition" },
-      { from: "forlorn-muskeg", to: "bleak-inlet", label: "Cave", detail: "Cave system", type: "transition" },
-      { from: "forlorn-muskeg", to: "broken-railroad", label: "Rail", detail: "Rail line", type: "transition" },
-      { from: "broken-railroad", to: "far-range-branch", label: "Rail", detail: "Rail line", type: "transition" },
-      { from: "far-range-branch", to: "transfer-pass", label: "Rail", detail: "Rail line", type: "transition" },
-      { from: "coastal-highway", to: "crumbling-highway", label: "Road", detail: "Old Island Connector", type: "transition" },
-      { from: "crumbling-highway", to: "desolation-point", label: "Mine", detail: "Mine No. 3", type: "transition" },
-      { from: "transfer-pass", to: "forsaken-airfield-map", label: "Road", detail: "Mountain road", type: "transition" },
-      { from: "transfer-pass", to: "zone-of-contamination", label: "Rail", detail: "Rail / road", type: "transition" },
-      { from: "transfer-pass", to: "sundered-pass-map", label: "North", detail: "North road", type: "transition" },
-      { from: "far-cave", to: "forsaken-airfield-map", label: "Cave", detail: "Cave", type: "transition" },
-      { from: "far-cave", to: "zone-of-contamination", label: "Cave", detail: "Cave", type: "transition" },
-      { from: "far-cave", to: "sundered-pass-map", label: "Cave", detail: "Cave", type: "transition" },
-      { from: "forsaken-airfield-map", to: "forsaken-airfield-ingame", label: "Alt", detail: "same region", type: "alt" },
-      { from: "forsaken-airfield-map", to: "forsaken-airfield-annotated", label: "Alt", detail: "same region", type: "alt" },
-      { from: "mountain-town", to: "updated-mountain-town", label: "Alt", detail: "same region", type: "alt" },
-      { from: "sundered-pass-map", to: "sundered-pass", label: "Alt", detail: "same region", type: "alt" }
+      { from: "ash-canyon", to: "timberwolf-mountain", label: "Cave to\nTimberwolf", detail: "Cave to Timberwolf Mountain", type: "transition" },
+      { from: "timberwolf-mountain", to: "pleasant-valley", label: "Rope climb to\nPleasant Valley", detail: "Rope climb to Pleasant Valley", type: "transition" },
+      { from: "pleasant-valley", to: "winding-river", label: "Cave to\nWinding River", detail: "Cave to Winding River", type: "transition" },
+      { from: "winding-river", to: "mystery-lake", label: "Carter\nHydro Dam", detail: "Carter Hydro Dam", type: "transition" },
+      { from: "pleasant-valley", to: "coastal-highway", label: "Cinder Hills\nCoal Mine", detail: "Cinder Hills Coal Mine", type: "transition" },
+      { from: "pleasant-valley", to: "keepers-pass", label: "Road to\nKeeper's Pass", detail: "Road to Keeper's Pass", type: "transition" },
+      { from: "keepers-pass", to: "blackrock", label: "Keeper's Pass\nRoad", detail: "Keeper's Pass Road", type: "transition" },
+      { from: "blackrock", to: "timberwolf-mountain", label: "Blackrock\nCave", detail: "Blackrock cave to Timberwolf Mountain", type: "transition" },
+      { from: "mystery-lake", to: "mountain-town", label: "Cave to\nMilton", detail: "Cave to Mountain Town / Milton", type: "transition" },
+      { from: "mountain-town", to: "hushed-river-valley", label: "Cave to\nHushed River", detail: "Cave to Hushed River Valley", type: "transition" },
+      { from: "mountain-town", to: "forlorn-muskeg", label: "Milton\nBasin", detail: "Milton Basin", type: "transition" },
+      { from: "mystery-lake", to: "forlorn-muskeg", label: "Rail tunnel to\nForlorn Muskeg", detail: "Rail tunnel to Forlorn Muskeg", type: "transition" },
+      { from: "mystery-lake", to: "ravine", label: "Ravine\nRail Line", detail: "Rail line to Ravine", type: "transition" },
+      { from: "ravine", to: "coastal-highway", label: "Coastal\nRail Line", detail: "Rail line to Coastal Highway", type: "transition" },
+      { from: "ravine", to: "bleak-inlet", label: "Ravine Basin\nCave", detail: "Ravine Basin cave to Bleak Inlet", type: "transition" },
+      { from: "forlorn-muskeg", to: "bleak-inlet", label: "Cave to\nBleak Inlet", detail: "Cave to Bleak Inlet", type: "transition" },
+      { from: "forlorn-muskeg", to: "broken-railroad", label: "Rail to\nBroken Railroad", detail: "Rail line to Broken Railroad", type: "transition" },
+      { from: "broken-railroad", to: "far-range-branch", label: "Far Range\nBranch Line", detail: "Far Range Branch Line", type: "transition" },
+      { from: "far-range-branch", to: "transfer-pass", label: "Rail to\nTransfer Pass", detail: "Rail line to Transfer Pass", type: "transition" },
+      { from: "coastal-highway", to: "crumbling-highway", label: "Old Island\nConnector", detail: "Old Island Connector", type: "transition" },
+      { from: "crumbling-highway", to: "desolation-point", label: "No. 3\nMine", detail: "Mine No. 3", type: "transition" },
+      { from: "transfer-pass", to: "forsaken-airfield-map", label: "Road to\nForsaken Airfield", detail: "Road to Forsaken Airfield", type: "transition" },
+      { from: "transfer-pass", to: "zone-of-contamination", label: "Rail / road to\nContamination Zone", detail: "Rail / road to Zone of Contamination", type: "transition" },
+      { from: "transfer-pass", to: "sundered-pass-map", label: "North road to\nSundered Pass", detail: "North road to Sundered Pass", type: "transition" },
+      { from: "far-cave", to: "forsaken-airfield-map", label: "Transition cave to\nForsaken Airfield", detail: "Transition cave to Forsaken Airfield", type: "transition" },
+      { from: "far-cave", to: "zone-of-contamination", label: "Transition cave to\nContamination Zone", detail: "Transition cave to Zone of Contamination", type: "transition" },
+      { from: "far-cave", to: "sundered-pass-map", label: "Transition cave to\nSundered Pass", detail: "Transition cave to Sundered Pass", type: "transition" },
+      { from: "forsaken-airfield-map", to: "forsaken-airfield-ingame", label: "Alternate\nAirfield Map", detail: "same region", type: "alt" },
+      { from: "forsaken-airfield-map", to: "forsaken-airfield-annotated", label: "Annotated\nAirfield Map", detail: "same region", type: "alt" },
+      { from: "mountain-town", to: "updated-mountain-town", label: "Updated\nMilton Map", detail: "same region", type: "alt" },
+      { from: "sundered-pass-map", to: "sundered-pass", label: "Alternate\nSundered Pass Map", detail: "same region", type: "alt" }
     ];
 
     // Per-map exit points (normalized 0-1 within image area, below title bar)
     // Keys: "from-map-id" -> { "to-map-id": { x, y } }
-    // Coordinates sourced from map image analysis + TLD game knowledge
+    // Coordinates are OCR-derived from visible "To ..." labels where possible.
     const EXITS = {
-      "ash-canyon":              { "timberwolf-mountain": { x: 0.10, y: 0.40 } },
-      "blackrock":               { "keepers-pass":        { x: 0.20, y: 0.70 } },
-      "bleak-inlet":             { "forlorn-muskeg":      { x: 0.10, y: 0.45 } },
-      "broken-railroad":         { "far-range-branch":    { x: 0.05, y: 0.35 },
-                                    "forlorn-muskeg":      { x: 0.95, y: 0.30 } },
-      "coastal-highway":         { "crumbling-highway":   { x: 0.95, y: 0.50 },
-                                    "pleasant-valley":     { x: 0.20, y: 0.20 },
-                                    "ravine":              { x: 0.10, y: 0.35 } },
-      "crumbling-highway":       { "coastal-highway":     { x: 0.10, y: 0.50 },
-                                    "desolation-point":    { x: 0.90, y: 0.50 } },
-      "desolation-point":        { "crumbling-highway":   { x: 0.10, y: 0.50 } },
-      "far-cave":                { "forsaken-airfield-map":{ x: 0.90, y: 0.35 },
-                                    "zone-of-contamination":{ x: 0.50, y: 0.90 },
-                                    "sundered-pass-map":   { x: 0.50, y: 0.10 } },
-      "far-range-branch":        { "broken-railroad":     { x: 0.95, y: 0.35 },
-                                    "transfer-pass":       { x: 0.05, y: 0.65 } },
-      "forlorn-muskeg":          { "mystery-lake":        { x: 0.10, y: 0.50 },
-                                    "mountain-town":       { x: 0.20, y: 0.20 },
-                                    "bleak-inlet":         { x: 0.90, y: 0.55 },
-                                    "broken-railroad":     { x: 0.80, y: 0.25 } },
-      "forsaken-airfield-map":   { "transfer-pass":       { x: 0.90, y: 0.50 },
-                                    "far-cave":            { x: 0.10, y: 0.50 } },
-      "hushed-river-valley":     { "mountain-town":       { x: 0.50, y: 0.90 } },
-      "keepers-pass":            { "pleasant-valley":     { x: 0.25, y: 0.80 },
-                                    "blackrock":           { x: 0.80, y: 0.20 } },
-      "mountain-town":           { "mystery-lake":        { x: 0.75, y: 0.80 },
-                                    "hushed-river-valley": { x: 0.65, y: 0.10 },
-                                    "forlorn-muskeg":      { x: 0.20, y: 0.85 } },
-      "mystery-lake":            { "mountain-town":       { x: 0.10, y: 0.30 },
-                                    "forlorn-muskeg":      { x: 0.90, y: 0.40 },
-                                    "ravine":              { x: 0.85, y: 0.75 },
-                                    "winding-river":       { x: 0.15, y: 0.70 } },
-      "pleasant-valley":         { "coastal-highway":     { x: 0.80, y: 0.80 },
-                                    "timberwolf-mountain": { x: 0.15, y: 0.20 },
-                                    "winding-river":       { x: 0.20, y: 0.75 },
-                                    "keepers-pass":        { x: 0.85, y: 0.25 } },
-      "ravine":                  { "mystery-lake":        { x: 0.10, y: 0.50 },
-                                    "coastal-highway":     { x: 0.90, y: 0.50 } },
-      "sundered-pass-map":       { "transfer-pass":       { x: 0.50, y: 0.90 },
-                                    "far-cave":            { x: 0.90, y: 0.50 } },
-      "timberwolf-mountain":     { "pleasant-valley":     { x: 0.80, y: 0.75 },
-                                    "ash-canyon":          { x: 0.90, y: 0.40 } },
-      "transfer-pass":           { "sundered-pass-map":   { x: 0.15, y: 0.15 },
-                                    "zone-of-contamination":{ x: 0.65, y: 0.10 },
-                                    "forsaken-airfield-map": { x: 0.10, y: 0.60 },
-                                    "far-range-branch":    { x: 0.55, y: 0.90 } },
-      "winding-river":           { "pleasant-valley":     { x: 0.80, y: 0.20 },
-                                    "mystery-lake":        { x: 0.20, y: 0.25 } },
-      "zone-of-contamination":   { "transfer-pass":       { x: 0.50, y: 0.90 },
-                                    "far-cave":            { x: 0.50, y: 0.10 } }
+      "ash-canyon":              { "timberwolf-mountain": { x: 0.85, y: 0.79 } },
+      "blackrock":               { "timberwolf-mountain": { x: 0.77, y: 0.55 },
+                                    "keepers-pass":        { x: 0.28, y: 0.88 } },
+      "bleak-inlet":             { "ravine":              { x: 0.44, y: 0.19 },
+                                    "forlorn-muskeg":      { x: 0.62, y: 0.18 } },
+      "broken-railroad":         { "far-range-branch":    { x: 0.05, y: 0.68 },
+                                    "forlorn-muskeg":      { x: 0.90, y: 0.54 } },
+      "coastal-highway":         { "pleasant-valley":     { x: 0.47, y: 0.04 },
+                                    "ravine":              { x: 0.07, y: 0.10 },
+                                    "crumbling-highway":   { x: 0.79, y: 0.94 } },
+      "crumbling-highway":       { "coastal-highway":     { x: 0.06, y: 0.54 },
+                                    "desolation-point":    { x: 0.82, y: 0.35 } },
+      "desolation-point":        { "crumbling-highway":   { x: 0.06, y: 0.25 } },
+      "far-cave":                { "forsaken-airfield-map":{ x: 0.40, y: 0.20 },
+                                    "zone-of-contamination":{ x: 0.45, y: 0.89 },
+                                    "sundered-pass-map":   { x: 0.75, y: 0.37 } },
+      "far-range-branch":        { "broken-railroad":     { x: 0.88, y: 0.21 },
+                                    "transfer-pass":       { x: 0.08, y: 0.51 } },
+      "forlorn-muskeg":          { "mountain-town":       { x: 0.22, y: 0.24 },
+                                    "mystery-lake":        { x: 0.91, y: 0.45 },
+                                    "broken-railroad":     { x: 0.05, y: 0.55 },
+                                    "bleak-inlet":         { x: 0.73, y: 0.89 } },
+      "forsaken-airfield-map":   { "zone-of-contamination":{ x: 0.95, y: 0.41 },
+                                    "sundered-pass-map":   { x: 0.94, y: 0.42 },
+                                    "transfer-pass":       { x: 0.67, y: 0.80 },
+                                    "far-cave":            { x: 0.94, y: 0.42 } },
+      "hushed-river-valley":     { "mountain-town":       { x: 0.30, y: 0.79 } },
+      "keepers-pass":            { "blackrock":           { x: 0.84, y: 0.15 },
+                                    "pleasant-valley":     { x: 0.59, y: 0.68 } },
+      "mountain-town":           { "hushed-river-valley": { x: 0.53, y: 0.04 },
+                                    "mystery-lake":        { x: 0.78, y: 0.53 },
+                                    "forlorn-muskeg":      { x: 0.08, y: 0.81 } },
+      "mystery-lake":            { "winding-river":       { x: 0.90, y: 0.22 },
+                                    "ravine":              { x: 0.95, y: 0.31 },
+                                    "mountain-town":       { x: 0.13, y: 0.93 },
+                                    "forlorn-muskeg":      { x: 0.45, y: 0.95 } },
+      "pleasant-valley":         { "timberwolf-mountain": { x: 0.82, y: 0.02 },
+                                    "keepers-pass":        { x: 0.03, y: 0.42 },
+                                    "coastal-highway":     { x: 0.90, y: 0.77 },
+                                    "winding-river":       { x: 0.24, y: 0.81 } },
+      "ravine":                  { "mystery-lake":        { x: 0.04, y: 0.72 },
+                                    "coastal-highway":     { x: 0.89, y: 0.72 },
+                                    "bleak-inlet":         { x: 0.53, y: 0.85 } },
+      "sundered-pass-map":       { "zone-of-contamination":{ x: 0.12, y: 0.60 },
+                                    "forsaken-airfield-map":{ x: 0.12, y: 0.61 },
+                                    "transfer-pass":       { x: 0.35, y: 0.86 },
+                                    "far-cave":            { x: 0.12, y: 0.61 } },
+      "timberwolf-mountain":     { "ash-canyon":          { x: 0.87, y: 0.17 },
+                                    "blackrock":           { x: 0.07, y: 0.23 },
+                                    "pleasant-valley":     { x: 0.29, y: 0.95 } },
+      "transfer-pass":           { "sundered-pass-map":   { x: 0.29, y: 0.07 },
+                                    "zone-of-contamination":{ x: 0.85, y: 0.08 },
+                                    "forsaken-airfield-map":{ x: 0.38, y: 0.47 },
+                                    "far-range-branch":    { x: 0.81, y: 0.90 } },
+      "winding-river":           { "pleasant-valley":     { x: 0.48, y: 0.12 },
+                                    "mystery-lake":        { x: 0.39, y: 0.48 } },
+      "zone-of-contamination":   { "transfer-pass":       { x: 0.92, y: 0.72 },
+                                    "forsaken-airfield-map":{ x: 0.40, y: 0.77 },
+                                    "sundered-pass-map":   { x: 0.39, y: 0.78 },
+                                    "far-cave":            { x: 0.40, y: 0.77 } }
     };
 
     const state = {
@@ -680,7 +692,7 @@
     }
 
     function renderSelect() {
-      maps.forEach((map) => {
+      [...maps].sort((a, b) => a.index - b.index).forEach((map) => {
         const option = document.createElement("option");
         option.value = map.id;
         option.textContent = `${String(map.index).padStart(2, "0")} ${map.title}`;
@@ -762,7 +774,7 @@
         const dx = end.x - start.x;
         const dy = end.y - start.y;
         const len = Math.max(1, Math.hypot(dx, dy));
-        const labelOffset = edge.type === "alt" ? 20 : 34;
+        const labelOffset = edge.type === "alt" ? 24 : 46;
         const labelSign = index % 2 === 0 ? 1 : -1;
         const midX = (start.x + end.x) / 2 + (-dy / len) * labelOffset * labelSign;
         const midY = (start.y + end.y) / 2 + (dx / len) * labelOffset * labelSign;
@@ -776,7 +788,14 @@
         text.setAttribute("y", midY);
         text.setAttribute("dominant-baseline", "middle");
         text.setAttribute("text-anchor", "middle");
-        text.textContent = edge.label;
+        const labelLines = String(edge.label || "").split("\n");
+        labelLines.forEach((line, lineIndex) => {
+          const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          tspan.setAttribute("x", midX);
+          tspan.setAttribute("dy", lineIndex === 0 ? `${(1 - labelLines.length) * 0.55}em` : "1.1em");
+          tspan.textContent = line;
+          text.append(tspan);
+        });
         label.append(text);
         linksSvg.append(label);
 

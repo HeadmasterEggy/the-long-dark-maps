@@ -207,7 +207,7 @@
 
   <script src="maps.js"></script>
   <script>
-    const maps = window.TLD_MAPS || [];
+    const maps = (window.TLD_MAPS || []).slice().sort((a, b) => a.index - b.index);
     const grid = document.getElementById("grid");
     const search = document.getElementById("search");
     const countEl = document.getElementById("count");
