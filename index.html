@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Long Dark 地图库</title>
+  <link rel="icon" type="image/png" href="./images/camera-icon.png">
+  <link rel="apple-touch-icon" href="./images/camera-icon.png">
   <style>
     :root {
       --paper: #f4f2ea;
@@ -35,7 +37,21 @@
 
     .wrap { max-width: 1180px; margin: 0 auto; }
 
-    h1 { margin: 0 0 4px; font-size: 23px; }
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 4px;
+      font-size: 23px;
+    }
+
+    .site-icon {
+      width: 31px;
+      height: 31px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #101411;
+    }
 
     .lede { margin: 0; color: var(--muted); font-size: 14px; }
 
@@ -122,16 +138,38 @@
     .card[hidden] { display: none; }
 
     .thumb {
+      position: relative;
       height: 174px;
+      overflow: hidden;
       background: #101411;
     }
 
-    .thumb img {
+    .thumb-bg,
+    .thumb-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
       display: block;
+      opacity: 0;
+      transition: opacity 340ms ease;
     }
+
+    .thumb-bg {
+      object-fit: cover;
+      transform: scale(1.2);
+      filter: blur(22px) brightness(0.62);
+    }
+
+    .thumb-img {
+      object-fit: contain;
+      transition: opacity 340ms ease, transform 240ms ease;
+    }
+
+    .thumb-bg.loaded,
+    .thumb-img.loaded { opacity: 1; }
+
+    .card:hover .thumb-img { transform: scale(1.05); }
 
     .meta {
       padding: 12px 14px 14px;
@@ -190,7 +228,7 @@
 <body>
   <header>
     <div class="wrap">
-      <h1>The Long Dark 地图库</h1>
+      <h1><img class="site-icon" src="./images/camera-icon.png" alt="">The Long Dark 地图库</h1>
       <p class="lede">来自 thelongdark.fandom.com 的全部地区地图。点击任意地图进入全屏缩放查看器,每张地图内含区域攻略。</p>
       <div class="bar">
         <input id="search" class="search" type="search" placeholder="搜索地图名称…" aria-label="搜索地图">
@@ -222,11 +260,24 @@
 
       const thumb = document.createElement("div");
       thumb.className = "thumb";
+      const bg = document.createElement("img");
+      bg.className = "thumb-bg";
+      bg.src = map.file;
+      bg.alt = "";
+      bg.setAttribute("aria-hidden", "true");
+      bg.loading = "lazy";
       const img = document.createElement("img");
+      img.className = "thumb-img";
       img.src = map.file;
       img.alt = map.title;
       img.loading = "lazy";
-      thumb.append(img);
+      const reveal = () => {
+        img.classList.add("loaded");
+        bg.classList.add("loaded");
+      };
+      if (img.complete && img.naturalWidth) reveal();
+      else img.addEventListener("load", reveal, { once: true });
+      thumb.append(bg, img);
 
       const meta = document.createElement("div");
       meta.className = "meta";

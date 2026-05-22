@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Long Dark Atlas</title>
+  <link rel="icon" type="image/png" href="./images/camera-icon.png">
+  <link rel="apple-touch-icon" href="./images/camera-icon.png">
   <style>
     :root {
       color-scheme: light;
@@ -54,10 +56,22 @@
     }
 
     .brand {
-      min-width: 170px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 184px;
       font-size: 15px;
       font-weight: 800;
       white-space: nowrap;
+    }
+
+    .site-icon {
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      object-fit: contain;
+      background: #111612;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
     }
 
     .toolbar-group {
@@ -101,6 +115,11 @@
     .link-button:hover {
       border-color: var(--track);
       background: #f6faf7;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
     }
 
     button.active {
@@ -214,6 +233,11 @@
       pointer-events: none;
     }
 
+    @keyframes mapCardIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     .map-card {
       position: absolute;
       overflow: hidden;
@@ -224,6 +248,7 @@
       cursor: pointer;
       transform-origin: center center;
       transition: box-shadow 140ms ease, opacity 140ms ease, transform 140ms ease, border-color 140ms ease;
+      animation: mapCardIn 300ms ease backwards;
     }
 
     .map-card.hidden {
@@ -318,50 +343,65 @@
       -webkit-user-drag: none;
     }
 
-    .legend {
+    .edit-panel {
       position: absolute;
-      right: 16px;
-      bottom: 16px;
+      right: 18px;
+      bottom: 18px;
       z-index: 15;
       display: grid;
-      gap: 8px;
-      width: 260px;
-      padding: 12px;
+      gap: 10px;
+      width: min(340px, calc(100vw - 36px));
+      padding: 14px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.94);
       box-shadow: 0 8px 22px rgba(31, 36, 32, 0.12);
       color: var(--muted);
       font-size: 12px;
+      pointer-events: auto;
+      transform: translateY(18px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
     }
 
-    .legend-title {
+    .edit-panel.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .edit-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       color: var(--ink);
       font-size: 13px;
       font-weight: 800;
     }
 
-    .legend-row {
-      display: grid;
-      grid-template-columns: 42px 1fr;
+    .edit-panel p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .edit-actions {
+      display: flex;
       gap: 8px;
-      align-items: center;
+      justify-content: flex-end;
     }
 
-    .legend-line {
-      height: 0;
-      border-top: 4px solid var(--track);
+    .save-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
+      background: var(--line);
     }
 
-    .legend-line.transition {
-      border-top-color: var(--rail);
-      border-top-style: dashed;
-    }
-
-    .legend-line.alt {
-      border-top-color: var(--muted);
-      border-top-style: dashed;
+    .save-dot.dirty {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(184, 86, 50, 0.16);
     }
 
     .scale-readout {
@@ -390,15 +430,18 @@
         width: 220px;
       }
 
-      .legend {
-        display: none;
+      .edit-panel {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
       }
     }
   </style>
 </head>
 <body>
   <header class="toolbar">
-    <div class="brand">The Long Dark Atlas</div>
+    <div class="brand"><img class="site-icon" src="./images/camera-icon.png" alt="">The Long Dark Atlas</div>
     <div class="toolbar-group">
       <select id="mapSelect" aria-label="地图"></select>
       <button id="focusMap" title="定位到选中地图">定位</button>
@@ -421,8 +464,6 @@
         连接
       </label>
       <button id="editLayout" title="移动地图位置">编辑布局</button>
-      <button id="saveLayout" title="保存当前布局">保存</button>
-      <button id="restoreLayout" title="恢复默认布局">恢复</button>
     </div>
     <div class="status">拓扑版：连接关系优先，不保证比例和方位完全等同游戏世界。</div>
   </header>
@@ -431,11 +472,16 @@
     <div id="world">
       <svg id="links" aria-hidden="true"></svg>
     </div>
-    <aside class="legend">
-      <div class="legend-title">线路</div>
-      <div class="legend-row"><span class="legend-line"></span><span>区域直接连接</span></div>
-      <div class="legend-row"><span class="legend-line transition"></span><span>过渡区、洞穴、矿井、铁路</span></div>
-      <div class="legend-row"><span class="legend-line alt"></span><span>同一区域的备选地图</span></div>
+    <aside id="editPanel" class="edit-panel" aria-hidden="true">
+      <div class="edit-panel-title">
+        <span>编辑布局</span>
+        <span id="saveDot" class="save-dot" aria-hidden="true"></span>
+      </div>
+      <p id="editHint">拖动地图卡片调整位置。保存后，下次打开会继续使用这套布局。</p>
+      <div class="edit-actions">
+        <button id="saveLayout" disabled>保存布局</button>
+        <button id="doneEdit">完成</button>
+      </div>
     </aside>
   </main>
 
@@ -450,6 +496,9 @@
     const primaryOnly = document.getElementById("primaryOnly");
     const showLinks = document.getElementById("showLinks");
     const editLayout = document.getElementById("editLayout");
+    const editPanel = document.getElementById("editPanel");
+    const saveLayoutButton = document.getElementById("saveLayout");
+    const saveDot = document.getElementById("saveDot");
     const statusEl = document.querySelector(".status");
     const defaultStatus = statusEl.textContent;
 
@@ -560,6 +609,7 @@
       tx: 80,
       ty: 40,
       edit: false,
+      dirty: false,
       selectedId: null
     };
 
@@ -663,7 +713,7 @@
     }
 
     function renderCards() {
-      maps.forEach((map) => {
+      maps.forEach((map, i) => {
         const card = document.createElement("article");
         card.className = `map-card ${map.kind}`;
         card.dataset.id = map.id;
@@ -671,6 +721,7 @@
         card.style.top = `${map.y}px`;
         card.style.width = `${map.width}px`;
         card.style.zIndex = String(map.kind === "alternate" ? 2 : 3);
+        card.style.animationDelay = `${Math.min(i * 28, 700)}ms`;
 
         const title = document.createElement("div");
         title.className = "map-title";
@@ -819,7 +870,22 @@
 
     function updateEditMode() {
       editLayout.classList.toggle("active", state.edit);
+      editLayout.textContent = state.edit ? "完成编辑" : "编辑布局";
+      editPanel.classList.toggle("open", state.edit);
+      editPanel.setAttribute("aria-hidden", String(!state.edit));
+      saveLayoutButton.disabled = !state.dirty;
+      saveDot.classList.toggle("dirty", state.dirty);
       document.querySelectorAll(".map-card").forEach((card) => card.classList.toggle("editable", state.edit));
+      if (state.edit) {
+        statusEl.textContent = state.dirty ? "布局有未保存改动。点击「保存布局」写入本机浏览器。" : "编辑模式：拖动地图卡片调整位置。";
+      } else if (!state.selectedId) {
+        statusEl.textContent = defaultStatus;
+      }
+    }
+
+    function markLayoutDirty() {
+      state.dirty = true;
+      updateEditMode();
     }
 
     function startCardDrag(event, card, map) {
@@ -834,6 +900,7 @@
         map.y = start.mapY + (moveEvent.clientY - start.y) / state.scale;
         card.style.left = `${map.x}px`;
         card.style.top = `${map.y}px`;
+        markLayoutDirty();
         renderConnections();
       };
 
@@ -866,11 +933,9 @@
     function saveLayout() {
       const saved = Object.fromEntries(maps.map((map) => [map.id, { x: Math.round(map.x), y: Math.round(map.y) }]));
       localStorage.setItem(layoutKey, JSON.stringify(saved));
-    }
-
-    function restoreLayout() {
-      localStorage.removeItem(layoutKey);
-      location.reload();
+      state.dirty = false;
+      updateEditMode();
+      statusEl.textContent = "布局已保存到本机浏览器。";
     }
 
     let pan = null;
@@ -951,8 +1016,11 @@
       state.edit = !state.edit;
       updateEditMode();
     });
-    document.getElementById("saveLayout").addEventListener("click", saveLayout);
-    document.getElementById("restoreLayout").addEventListener("click", restoreLayout);
+    saveLayoutButton.addEventListener("click", saveLayout);
+    document.getElementById("doneEdit").addEventListener("click", () => {
+      state.edit = false;
+      updateEditMode();
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") clearSelection();
     });

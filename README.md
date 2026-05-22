@@ -36,6 +36,7 @@ thelongdark_maps/
 ## Data Source
 
 - Map images: Into the Long Dark Wiki
+- Camera icon: Into the Long Dark Wiki Camera page
 - Curated & adapted by Joey
 
 ---
