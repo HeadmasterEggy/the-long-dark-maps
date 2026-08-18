@@ -865,7 +865,14 @@
     function renderVisibility() {
       document.querySelectorAll(".map-card").forEach((card) => {
         const map = byId.get(card.dataset.id);
-        card.classList.toggle("hidden", !isVisible(map));
+        const wasHidden = card.classList.contains("hidden");
+        const visible = isVisible(map);
+        card.classList.toggle("hidden", !visible);
+        // 隐藏期间浏览器不会为 lazy 图重新触发加载，重新显示时改成 eager 补上
+        if (visible && wasHidden) {
+          const image = card.querySelector("img");
+          if (image && !image.complete) image.loading = "eager";
+        }
       });
       renderConnections();
     }
