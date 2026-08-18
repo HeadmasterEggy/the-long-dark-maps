@@ -441,7 +441,7 @@
 </head>
 <body>
   <header class="toolbar">
-    <div class="brand"><img class="site-icon" src="./images/camera-icon.png" alt="">The Long Dark Atlas</div>
+    <div class="brand"><img class="site-icon" src="./images/camera-icon.png" alt="" decoding="async">The Long Dark Atlas</div>
     <div class="toolbar-group">
       <select id="mapSelect" aria-label="地图"></select>
       <button id="focusMap" title="定位到选中地图">定位</button>
@@ -730,6 +730,8 @@
         const image = document.createElement("img");
         image.src = map.file;
         image.alt = map.title;
+        image.loading = "lazy";
+        image.decoding = "async";
         image.draggable = false;
 
         card.append(title, image);
@@ -1034,5 +1036,9 @@
     setTransform();
     requestAnimationFrame(() => fitMaps());
   </script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>

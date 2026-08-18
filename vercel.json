@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/atlas.html", "permanent": false }
+  ]
+}

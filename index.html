@@ -228,7 +228,7 @@
 <body>
   <header>
     <div class="wrap">
-      <h1><img class="site-icon" src="./images/camera-icon.png" alt="">The Long Dark 地图库</h1>
+      <h1><img class="site-icon" src="./images/camera-icon.png" alt="" decoding="async">The Long Dark 地图库</h1>
       <p class="lede">来自 thelongdark.fandom.com 的全部地区地图。点击任意地图进入全屏缩放查看器,每张地图内含区域攻略。</p>
       <div class="bar">
         <input id="search" class="search" type="search" placeholder="搜索地图名称…" aria-label="搜索地图">
@@ -266,11 +266,13 @@
       bg.alt = "";
       bg.setAttribute("aria-hidden", "true");
       bg.loading = "lazy";
+      bg.decoding = "async";
       const img = document.createElement("img");
       img.className = "thumb-img";
       img.src = map.file;
       img.alt = map.title;
       img.loading = "lazy";
+      img.decoding = "async";
       const reveal = () => {
         img.classList.add("loaded");
         bg.classList.add("loaded");
@@ -318,5 +320,9 @@
     search.addEventListener("input", applyFilter);
     applyFilter();
   </script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
